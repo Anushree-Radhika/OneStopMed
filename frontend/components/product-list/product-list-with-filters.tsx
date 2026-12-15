@@ -7,6 +7,9 @@ import { Label } from "@/components/ui/label"
 import { COLORS, PRODUCTS, type Product } from "../../lib/data"
 import { FilterSelect } from "./filter-select"
 import { ProductCard } from "./product-card"
+import PaginationBothEllipsis from "@/components/pagination-both-ellipsis"
+
+const PAGE_SIZE = 12
 
 const PRICE_RANGES: Record<string, [number, number]> = {
   "Any price": [0, Infinity],
@@ -35,7 +38,12 @@ const unique = (values: string[]) => ["All", ...new Set(values)]
 
 export default function ProductListWithFilters({ products = PRODUCTS }: { products?: Product[] }) {
   const [filters, setFilters] = useState(INITIAL)
+  const [page, setPage] = useState(1)
   const update = (patch: Partial<typeof INITIAL>) => setFilters((f) => ({ ...f, ...patch }))
+  const updateFilters = (patch: Partial<typeof INITIAL>) => {
+    update(patch)
+    setPage(1)
+  }
 
   const inCategory = products.filter((p) => filters.category === "All" || p.category === filters.category)
   const [min, max] = PRICE_RANGES[filters.price]
@@ -52,6 +60,13 @@ export default function ProductListWithFilters({ products = PRODUCTS }: { produc
     )
     .sort(SORTS[filters.sort])
 
+  const totalPages = Math.ceil(visible.length / PAGE_SIZE)
+  const paginatedProducts = visible.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const changePage = (nextPage: number) => {
+    setPage(nextPage)
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
   return (
     <section className="mx-auto w-full px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <header className="mb-8 text-left sm:mb-10 sm:text-center">
@@ -64,37 +79,42 @@ export default function ProductListWithFilters({ products = PRODUCTS }: { produc
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <FilterSelect label="Category" value={filters.category} options={unique(products.map((p) => p.category))}
-          onChange={(category) => update({ category, subCategory: "All" })} />
+          onChange={(category) => updateFilters({ category, subCategory: "All" })} />
         <FilterSelect label="Sub-category" value={filters.subCategory} options={unique(inCategory.map((p) => p.subCategory))}
-          onChange={(subCategory) => update({ subCategory })} />
+          onChange={(subCategory) => updateFilters({ subCategory })} />
         <FilterSelect label="Colour" value={filters.color} options={["All", ...Object.keys(COLORS)]}
-          onChange={(color) => update({ color })} />
+          onChange={(color) => updateFilters({ color })} />
         <FilterSelect label="Price" value={filters.price} options={Object.keys(PRICE_RANGES)}
-          onChange={(price) => update({ price })} />
+          onChange={(price) => updateFilters({ price })} />
         <FilterSelect label="Sort by" value={filters.sort} options={Object.keys(SORTS)}
-          onChange={(sort) => update({ sort })} />
+          onChange={(sort) => updateFilters({ sort })} />
       </div>
 
       <div className="my-6 flex flex-wrap items-center gap-4 border-b pb-6 sm:gap-6">
         {([["inStock", "In stock only"], ["onSale", "On sale"]] as const).map(([key, label]) => (
           <div key={key} className="flex items-center gap-2">
-            <Checkbox id={key} checked={filters[key]} onCheckedChange={(v) => update({ [key]: v === true })} />
+            <Checkbox id={key} checked={filters[key]} onCheckedChange={(v) => updateFilters({ [key]: v === true })} />
             <Label htmlFor={key}>{label}</Label>
           </div>
         ))}
         <span className="basis-full text-sm text-muted-foreground sm:basis-auto sm:ml-auto" aria-live="polite">
           {visible.length} {visible.length === 1 ? "product" : "products"}
         </span>
-        <Button variant="ghost" size="sm" onClick={() => setFilters(INITIAL)}>Clear filters</Button>
+        <Button variant="ghost" size="sm" onClick={() => { setFilters(INITIAL); setPage(1) }}>Clear filters</Button>
       </div>
 
       {visible.length ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-          {visible.map((p) => <ProductCard key={p.id} product={p} />)}
+          {paginatedProducts.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       ) : (
         <p className="py-20 text-center text-muted-foreground">No products match these filters.</p>
       )}
+      <PaginationBothEllipsis
+        page={page}
+        totalPages={totalPages}
+        onPageChange={changePage}
+      />
     </section>
   )
 }
