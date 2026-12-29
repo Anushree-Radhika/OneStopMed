@@ -1,0 +1,82 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DynamoDBTablesAndIndexes",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:*:table/admins",
+        "arn:aws:dynamodb:ap-south-1:*:table/admins/index/*",
+        "arn:aws:dynamodb:ap-south-1:*:table/call_sessions",
+        "arn:aws:dynamodb:ap-south-1:*:table/call_sessions/index/*",
+        "arn:aws:dynamodb:ap-south-1:*:table/customers",
+        "arn:aws:dynamodb:ap-south-1:*:table/customers/index/*",
+        "arn:aws:dynamodb:ap-south-1:*:table/medicines",
+        "arn:aws:dynamodb:ap-south-1:*:table/medicines/index/*",
+        "arn:aws:dynamodb:ap-south-1:*:table/inventory",
+        "arn:aws:dynamodb:ap-south-1:*:table/inventory/index/*",
+        "arn:aws:dynamodb:ap-south-1:*:table/orders",
+        "arn:aws:dynamodb:ap-south-1:*:table/orders/index/*",
+        "arn:aws:dynamodb:ap-south-1:*:table/order_items",
+        "arn:aws:dynamodb:ap-south-1:*:table/order_items/index/*"
+      ]
+    },
+    {
+      "Sid": "TranscribeStreaming",
+      "Effect": "Allow",
+      "Action": [
+        "transcribe:StartStreamTranscriptionWebSocket"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockConverse",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:ap-south-1::foundation-model/*",
+        "arn:aws:bedrock:*::foundation-model/*"
+      ]
+    },
+    {
+      "Sid": "PollySynthesizeSpeech",
+      "Effect": "Allow",
+      "Action": [
+        "polly:SynthesizeSpeech"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SSMParametersOptional",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameter",
+        "ssm:GetParameters",
+        "ssm:GetParametersByPath"
+      ],
+      "Resource": "arn:aws:ssm:ap-south-1:*:parameter/harish-voice/*"
+    },
+    {
+      "Sid": "CloudWatchLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-south-1:*:log-group:/ecs/harish-voice-backend:*"
+    }
+  ]
+}

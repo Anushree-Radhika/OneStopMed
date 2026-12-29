@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
-import type { getReviewStats } from "@/lib/review-stats"
+import type { getReviewStats } from "./review-overview"
 
 import { StarRating } from "./star-rating"
 

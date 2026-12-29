@@ -1,4 +1,4 @@
-import type { Color } from "@/lib/product-data"
+export type Color = { name: string; value: string }
 
 type Props = { colors: Color[]; value: string; onChange: (name: string) => void }
 

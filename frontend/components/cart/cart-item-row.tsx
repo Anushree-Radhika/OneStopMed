@@ -15,7 +15,11 @@ export function CartItemRow({ item, onQuantityChange, onRemove }: Props) {
   return (
     <div className="flex flex-col gap-6 p-6 sm:flex-row">
       <div className="bg-muted/50 h-36 w-36 shrink-0 overflow-hidden rounded-xl p-3">
-        <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+        {item.image ? (
+          <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center text-center text-xs text-muted-foreground">No image</div>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-4">
         <div className="flex items-start justify-between gap-4">
@@ -30,7 +34,7 @@ export function CartItemRow({ item, onQuantityChange, onRemove }: Props) {
           </Button>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Badge variant="outline" className="px-3 py-1">Size: {item.size}</Badge>
+          <Badge variant="outline" className="px-3 py-1">Pack: {item.size}</Badge>
           <Badge className="border-green-200 bg-green-50 px-3 py-1 text-green-700">In Stock</Badge>
         </div>
         <div className="mt-auto flex items-center justify-between">

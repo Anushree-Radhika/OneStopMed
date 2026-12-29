@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
-import type { SimilarItem } from "@/lib/product-data"
+export type SimilarItem = { name: string; price: string; image: string; note: string }
 
 function SimilarItemCard({ name, price, image, note }: SimilarItem) {
   return (

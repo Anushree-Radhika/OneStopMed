@@ -1,0 +1,5 @@
+admin/
+shop/
+api/
+*.pyc
+.env

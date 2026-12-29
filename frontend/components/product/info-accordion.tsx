@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import type { InfoSection } from "@/lib/product-data"
+export type InfoSection = { id: string; title: string; content: string[] }
 
 export function InfoAccordion({ sections }: { sections: InfoSection[] }) {
   return (
@@ -17,8 +17,11 @@ export function InfoAccordion({ sections }: { sections: InfoSection[] }) {
               {section.title}
             </AccordionTrigger>
             <AccordionContent className="text-muted-foreground space-y-3 leading-relaxed">
-              {section.content.map((line) => (
-                <p key={line}>{line}</p>
+              {section.content.map((line, index) => (
+                <p key={`${section.id}-${index}`} className="flex gap-2">
+                  {section.id === "delivery" ? null : <span aria-hidden="true">•</span>}
+                  <span>{line}</span>
+                </p>
               ))}
             </AccordionContent>
           </AccordionItem>

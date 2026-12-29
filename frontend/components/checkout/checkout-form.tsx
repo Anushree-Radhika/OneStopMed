@@ -1,7 +1,7 @@
 "use client"
 
 import type { FormEvent } from "react"
-import { CreditCard, Lock, Mail, MapPin } from "lucide-react"
+import { CreditCard, Lock, MapPin, Phone } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -12,16 +12,26 @@ import { money } from "@/lib/checkout-data"
 import { Field } from "./field"
 import { FormSection } from "./form-section"
 
-export function CheckoutForm({ total, onPlaceOrder }: { total: number; onPlaceOrder: () => void }) {
-  function handleSubmit(event: FormEvent) {
+export function CheckoutForm({
+  total,
+  onPlaceOrder,
+}: {
+  total: number
+  onPlaceOrder: (details: { shippingAddress: string }) => void
+}) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    onPlaceOrder()
+    const form = new FormData(event.currentTarget)
+    const parts = ["address", "city", "postal", "country"]
+      .map((key) => String(form.get(key) || "").trim())
+      .filter(Boolean)
+    onPlaceOrder({ shippingAddress: parts.join(", ") })
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      <FormSection icon={Mail} title="Contact" subtitle="We'll send order updates here">
-        <Field label="Email Address" id="email" type="email" autoComplete="email" placeholder="you@example.com" />
+      <FormSection icon={Phone} title="Contact" subtitle="We'll reach you here for delivery updates">
+        <Field label="Phone Number" id="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" />
         <div className="flex items-center gap-2">
           <Checkbox id="terms" name="terms" required />
           <Label htmlFor="terms" className="text-muted-foreground">

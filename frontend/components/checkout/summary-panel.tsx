@@ -20,10 +20,14 @@ export function SummaryPanel({ items, subtotal, shipping, tax }: Props) {
       <div className="space-y-4">
         {items.map((item) => (
           <div key={item.id} className="bg-background flex items-start gap-4 rounded-lg border p-3">
-            <img src={item.image} alt={item.title} className="h-20 w-20 rounded-md border object-cover p-1" />
+            {item.image ? (
+              <img src={item.image} alt={item.title} className="h-20 w-20 rounded-md border object-cover p-1" />
+            ) : (
+              <div className="flex h-20 w-20 items-center justify-center rounded-md border text-xs text-muted-foreground">No image</div>
+            )}
             <div className="flex-1 space-y-1">
               <p className="font-semibold">{item.title}</p>
-              <p className="text-muted-foreground text-sm">{item.material} · Size {item.size}</p>
+              <p className="text-muted-foreground text-sm">{item.material} · Pack {item.size}</p>
               <p className="text-muted-foreground text-xs">Qty: {item.quantity}</p>
             </div>
             <p className="font-semibold">{money(item.price * item.quantity)}</p>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/empty-cart/empty-state";
 import { Heart } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 
 type WishlistItem = {
   id: string;
@@ -17,13 +18,17 @@ export default function WishlistPage() {
   const [items, setItems] = useState<WishlistItem[]>([]);
 
   useEffect(() => {
-    setItems(JSON.parse(localStorage.getItem("wishlist") ?? "[]"));
+    fetch(`${API_BASE_URL}/api/wishlist`, { credentials: "include" })
+      .then((response) => response.ok ? response.json() : [])
+      .then((wishlist) => setItems(wishlist as WishlistItem[]));
   }, []);
 
   const removeItem = (id: string) => {
-    const next = items.filter((item) => item.id !== id);
-    localStorage.setItem("wishlist", JSON.stringify(next));
-    setItems(next);
+    setItems((current) => current.filter((item) => item.id !== id));
+    fetch(`${API_BASE_URL}/api/wishlist/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+    });
   };
 
   return (
@@ -48,7 +53,9 @@ export default function WishlistPage() {
                   <Link href="/product" className="block h-full">
                     {item.image ? (
                       <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
-                    ) : null}
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-sm text-muted-foreground">No image</div>
+                    )}
                   </Link>
                   <button
                     type="button"

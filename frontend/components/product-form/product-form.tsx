@@ -1,15 +1,30 @@
 "use client"
 
-import type { FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { CATEGORIES, emptyProduct, type ProductValues } from "@/lib/product-form-data"
-
+import { API_BASE_URL } from "@/lib/api"
 import { SelectField } from "./select-field"
 import { TextField } from "./text-field"
+
+export type ProductValues = {
+  productName: string
+  brand: string
+  price: string
+  category: string
+  description: string
+}
+
+const emptyProduct: ProductValues = {
+  productName: "",
+  brand: "",
+  price: "",
+  category: "",
+  description: "",
+}
 
 type Props = {
   initialValues?: ProductValues
@@ -18,6 +33,17 @@ type Props = {
 }
 
 export function ProductForm({ initialValues = emptyProduct, onSave, onRemove }: Props) {
+  const [categories, setCategories] = useState<Array<{ value: string; label: string }>>([])
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/medicines/options`)
+      .then((response) => response.ok ? response.json() : null)
+      .then((options) => {
+        if (!options) return
+        setCategories(options.subCategories.map((category: string) => ({ value: category, label: category })))
+      })
+  }, [])
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
@@ -47,7 +73,7 @@ export function ProductForm({ initialValues = emptyProduct, onSave, onRemove }: 
         <TextField label="Retail Price ($)" name="price" type="number" min="0" step="0.01" required
           placeholder="e.g. 199" defaultValue={initialValues.price} />
         <SelectField label="Category" name="category" placeholder="Select a category"
-          options={CATEGORIES} defaultValue={initialValues.category} />
+          options={categories} defaultValue={initialValues.category} />
         <div className="space-y-2">
           <Label htmlFor="description">Product Details</Label>
           <Textarea id="description" name="description" rows={4}

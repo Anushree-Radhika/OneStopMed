@@ -12,14 +12,27 @@ import { CartItemRow } from "./cart-item-row"
 import { OrderSummary } from "./order-summary"
 import { EmptyState } from "@/components/empty-cart/empty-state"
 
-export function ShoppingCart({ initialItems }: { initialItems: CartItem[] }) {
+export function ShoppingCart({
+  initialItems,
+  onQuantityChange,
+  onRemove,
+}: {
+  initialItems: CartItem[]
+  onQuantityChange?: (id: string, quantity: number) => void
+  onRemove?: (id: string) => void
+}) {
   const router = useRouter()
   const [items, setItems] = useState(initialItems)
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
 
-  const setQuantity = (id: string, quantity: number) =>
-    setItems((list) => list.map((i) => (i.id === id ? { ...i, quantity } : i)))
-  const remove = (id: string) => setItems((list) => list.filter((i) => i.id !== id))
+  const setQuantity = (id: string, quantity: number) => {
+    if (onQuantityChange) onQuantityChange(id, quantity)
+    else setItems((list) => list.map((i) => (i.id === id ? { ...i, quantity } : i)))
+  }
+  const remove = (id: string) => {
+    if (onRemove) onRemove(id)
+    else setItems((list) => list.filter((i) => i.id !== id))
+  }
 
   return (
     <Card className="rounded-2xl shadow-lg">

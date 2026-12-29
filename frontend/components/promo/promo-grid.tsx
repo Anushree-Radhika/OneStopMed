@@ -1,12 +1,11 @@
-import type { Promo } from "@/lib/promo-data"
-
 import { PromoCard } from "./promo-card"
+import type { Promo } from "./promo-card"
 
 export function PromoGrid({ promos }: { promos: Promo[] }) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {promos.map(({ id, ...promo }) => (
-        <PromoCard key={id} {...promo} />
+    <div className="grid grid-cols-1 gap-6">
+      {promos.map(({ id, ...promo }, index) => (
+        <PromoCard key={id} {...promo} eager={index === 0} />
       ))}
     </div>
   )

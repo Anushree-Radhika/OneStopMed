@@ -1,5 +1,3 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-
 type Props = {
   label: string
   value: string
@@ -11,23 +9,16 @@ export function FilterSelect({ label, value, options, onChange }: Props) {
   return (
     <div className="space-y-1.5">
       <p className="text-sm font-medium">{label}</p>
-      <Select
+      <select
         value={value}
-        onValueChange={(nextValue) => {
-          if (nextValue !== null) {
-            onChange(nextValue)
-          }
-        }}
+        onChange={(event) => onChange(event.target.value)}
+        aria-label={label}
+        className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
       >
-        <SelectTrigger className="w-full" aria-label={label}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option} value={option}>{option}</SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+        {options.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
     </div>
   )
 }

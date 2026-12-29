@@ -1,17 +1,34 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import type { Promo } from "@/lib/promo-data"
+import Image from "next/image"
+import type { StaticImageData } from "next/image"
 
-type Props = Omit<Promo, "id"> & { variant?: "tile" | "banner" }
+export type Promo = {
+  id: string
+  image: string | StaticImageData
+  eyebrow: string
+  title: string
+  cta: string
+  href: string
+}
 
-export function PromoCard({ image, eyebrow, title, cta, href, variant = "tile" }: Props) {
+type Props = Omit<Promo, "id"> & {
+  variant?: "tile" | "banner"
+  eager?: boolean
+}
+
+export function PromoCard({ image, eyebrow, title, cta, href, variant = "tile", eager = false }: Props) {
   const banner = variant === "banner"
 
   return (
     <Card className="group relative h-96 overflow-hidden border-0 p-0 shadow-lg transition-all hover:shadow-xl">
-      <img
+      <Image
         src={image}
         alt=""
+        fill
+        loading={eager ? "eager" : "lazy"}
+        sizes={banner ? "100vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+        unoptimized={typeof image === "string"}
         className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
